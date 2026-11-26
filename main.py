@@ -1,62 +1,113 @@
 import random
 
 # Startvärdena väljer du själv.
-own_hp = 750
-corvette_hp = 200
-patrol_hp = 2
-battleship_hp = 3500
-lightCruiser_hp = 250
-HeavyCruiser_hp = 750
-L3_hp = 9000000
 
-patrol_armour = 2.1
-corvette_armour = 1.5
-lightCruiser_armour = 1
-heavycruiser_armour = 0.5
-battelship_armour = 0.2
-Own_armour = 0.5
+# def ammo_choise(ammo_choise):
+#     input("ammo type ap or he")
+#     own_APdmg 
+#     own_HEdmg
+patrol = {
+    "hp" : 2,
+    "armour" : 2.1,
+    "ammo_type": {
+        "ap": [1,3]
+    },
+}
+
+corvette = {
+    "hp" : 200,
+    "armour" : 1.5,
+    "ammo_types": {
+        "ap" : [10,20],
+        "he" : [3,7]
+    }
+}
+
+lightcruiser = {
+    "hp" : 250,
+    "armour" : 1,
+    "ammo_type" : {
+        "ap": [50,75],
+        "he": [40,60]
+    }
+}
+
+heavycruiser = {
+    "hp" : 750,
+    "armour" : 0.2,
+    "ammo types": {
+        "ap" : [50, 120],
+        "he": [75, 150]
+    }
+}
+Player = {
+    "hp" : 750,
+    "armour" : 0.2,
+    "ammo types": {
+        "ap" : [50, 120],
+        "he": [75, 150]
+    }
+}
+battleship = {
+    "hp": 750,
+    "armour": 0.2,
+    "ammo types": {
+        "ap": [250, 400],
+        "he":[300, 500]
+    }
+}
+
+def chose_ammo() -> str:
+    choises = ["ap", "he"]
+    choise = ""
+    while choise not in choises:
+        choise = input("chose ammo [ap or he]:")
+
+    return choise
+
+def damage_calculation(player, enemy) -> float:
+    ammo_choise = chose_ammo()
+
+    damage_range = player["ammo types"][ammo_choise]
+
+    ap_damage = random.randint(damage_range[75], damage_range[150]) 
+    
+    he_damage = random.randint(damage_range[75], damage_range[150]) * enemy["armour"]
+
+    return damage
 
 
-Patrol_APdmg = random.randint(1,3)
-Corvette_HEdmg = random.randint(3,7)
-Corvette_APdmg = random.randint(10,20)
-LightCruiser_HEdmg = random.randint(40,60)
-LightCruiser_APdmg = random.randint(50,75)
-HeavyCruiser_HEdmg = random.randint(50, 100)
-HeavyCruiser_APdmg = random.randint(75,150)
-battleship_HEdmg = random.randint(300,500)
-battleship_APdmg = random.randint(250,400)
-own_HEdmg = random.randint(100, 200)
-own_APdmg = random.randint(75, 150)
-
-
-print("Welcome to BoatBatlr")
+print("\nWelcome to BoatBatlr")
 
 while True:
-    game_ready = input("Play Y/N ")
-    if game_ready.lower() == "yes" or game_ready.lower() == "y":
-        print("Starting level 1")
+    game_ready = input("Play Y/N ").lower()
+    if game_ready == "yes" or game_ready == "y":
+        print("Starting level 1\n")
         break
-    elif game_ready.lower() == "no" or game_ready.lower() == "n":
-        print("You have no free will")
+    elif game_ready == "no" or game_ready == "n":
+        print("You have no free will\n")
         break
     else:
-        print("try again")
+        print("try again") 
 
 print("a patrol boat approaches")
 
 while True:
-    ammo_choise = input("Load HE or AP ")
-    if ammo_choise.lower() == ("he") or ammo_choise.lower() == ("high explosive"):
-        print("You load HE")
+    ammo_choise = input("Load HE or AP ").lower()
+    if ammo_choise == ("he") or ammo_choise == ("high explosive"):
+        print("You load HE\n")
         break
-    elif ammo_choise.lower == ("ap") or ammo_choise.lower() == ("armour piercing"):
-        print("You load AP rounds")
+    elif ammo_choise == ("ap") or ammo_choise == ("armour piercing"):
+        print("You load AP rounds\n")
         break
     else:
         print("pick an ammo type")
 
 while True:
-    aiming = input("aim front or backside of patrol boat ")
-    if aiming.lower() == ("back") or aiming.lower() == ("backside"):
-        print()
+    aiming = input("aim front or backside of patrol boat ").lower()
+    if aiming == ("back") or aiming == ("backside"):
+        print("You aim your cannons towards the back of the boat and fire\n")
+    elif aiming == ("front") or aiming == ("frontside"):
+        print("You aim at the front of the boat and fire\n")
+    else:
+        print("pick somewhere to aim")

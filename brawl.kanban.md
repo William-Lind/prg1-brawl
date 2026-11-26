@@ -48,11 +48,8 @@ svårare och svårare båtar efter varja nivå vilket kommer sluta mot ett slags
 
 ## In Progress
 
-#### Krav: spelet börjar
-<!-- id: task-1793100000002-2 -->
-namnet frågas efter, båda har HP och startvärdena syns. För stort för ett pass, dela upp det i dina egna kort
-<!-- priority: high -->
-<!-- source: main.py:1 -->
+#### definera ammotyp
+<!-- id: task-1794910692338-108 -->
 
 ## Done
 
@@ -65,3 +62,9 @@ forka och klona repot, öppna det i VS Code
 planering.md: ditt spel, planen och dina kort. Lägg in korten här. Visa läraren innan du skriver kod
 <!-- priority: critical -->
 <!-- source: planering.md:1 -->
+
+#### Krav: spelet börjar
+<!-- id: task-1793100000002-2 -->
+namnet frågas efter, båda har HP och startvärdena syns. För stort för ett pass, dela upp det i dina egna kort
+<!-- priority: high -->
+<!-- source: main.py:1 -->
