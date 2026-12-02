@@ -40,6 +40,7 @@ heavycruiser = {
         "he": [75, 150]
     }
 }
+
 Player = {
     "hp" : 750,
     "armour" : 0.2,
@@ -48,6 +49,7 @@ Player = {
         "he": [75, 150]
     }
 }
+
 battleship = {
     "hp": 750,
     "armour": 0.2,
@@ -55,6 +57,16 @@ battleship = {
         "ap": [250, 400],
         "he":[300, 500]
     }
+}
+
+cuthulu = {
+    "hp": 2500,
+    "armour": 0.5,
+    "attack":{
+        "slash": [300, 600],
+        "bash": [600, 750]
+    }
+    
 }
 
 def chose_ammo() -> str:
@@ -65,17 +77,24 @@ def chose_ammo() -> str:
 
     return choise
 
+player = heavycruiser
+
 def damage_calculation(player, enemy) -> float:
     ammo_choise = chose_ammo()
 
     damage_range = player["ammo types"][ammo_choise]
 
-    ap_damage = random.randint(damage_range[75], damage_range[150]) 
+    ap_damage = random.randint(damage_range[0], damage_range[1]) 
     
-    he_damage = random.randint(damage_range[75], damage_range[150]) * enemy["armour"]
+    he_damage = random.randint(damage_range[0], damage_range[1]) * enemy["armour"]
 
-    return damage
+    return ap_damage or he_damage
 
+ap_damage = damage_calculation(player, heavycruiser)
+
+
+
+print(damage_calculation)
 
 print("\nWelcome to BoatBatlr")
 
