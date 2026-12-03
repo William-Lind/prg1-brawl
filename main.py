@@ -79,7 +79,7 @@ def chose_ammo() -> str:
 
 player = heavycruiser
 
-def damage_calculation(player, enemy) -> float:
+def damage_calculation(player, enemy) -> int:
     ammo_choise = chose_ammo()
 
     damage_range = player["ammo types"][ammo_choise]
@@ -90,11 +90,9 @@ def damage_calculation(player, enemy) -> float:
 
     return ap_damage or he_damage
 
-ap_damage = damage_calculation(player, heavycruiser)
+ap_damage = damage_calculation(player, patrol or corvette or lightcruiser or heavycruiser or battleship or cuthulu)
 
-
-
-print(damage_calculation)
+print (ap_damage)
 
 print("\nWelcome to BoatBatlr")
 
