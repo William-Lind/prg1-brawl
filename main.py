@@ -9,65 +9,51 @@ import random
 patrol = {
     "hp" : 2,
     "armour" : 2.1,
-    "ammo_type": {
-        "ap": [1,3]
-    },
+    "ap": (1,3)
 }
 
 corvette = {
     "hp" : 200,
     "armour" : 1.5,
-    "ammo_types": {
-        "ap" : [10,20],
-        "he" : [3,7]
+    "ap" : 16
     }
-}
 
 lightcruiser = {
     "hp" : 250,
     "armour" : 1,
-    "ammo_type" : {
-        "ap": [50,75],
-        "he": [40,60]
-    }
+    "ap": 60
 }
 
 heavycruiser = {
     "hp" : 750,
     "armour" : 0.2,
-    "ammo types": {
-        "ap" : [50, 120],
-        "he": [75, 150]
+    "ap" : 100
     }
-}
 
 Player = {
     "hp" : 750,
-    "armour" : 0.2,
-    "ammo types": {
+    "armour" : 0.2, 
+    "ammo types" : {
         "ap" : [50, 120],
         "he": [75, 150]
-    }
+    },
 }
+
 
 battleship = {
     "hp": 750,
     "armour": 0.2,
-    "ammo types": {
-        "ap": [250, 400],
-        "he":[300, 500]
-    }
+        "ap": 300
 }
 
 cuthulu = {
     "hp": 2500,
     "armour": 0.5,
-    "attack":{
-        "slash": [300, 600],
-        "bash": [600, 750]
+        "bonk": 400
     }
-    
-}
+
+
+player = Player
 
 def chose_ammo() -> str:
     choises = ["ap", "he"]
@@ -77,7 +63,7 @@ def chose_ammo() -> str:
 
     return choise
 
-player = heavycruiser
+choise = chose_ammo()
 
 def damage_calculation(player, enemy) -> int:
     ammo_choise = chose_ammo()
@@ -92,7 +78,8 @@ def damage_calculation(player, enemy) -> int:
 
 ap_damage = damage_calculation(player, patrol or corvette or lightcruiser or heavycruiser or battleship or cuthulu)
 
-print (ap_damage)
+he_damage = damage_calculation(player, patrol or corvette or lightcruiser or heavycruiser or battleship or cuthulu)
+
 
 print("\nWelcome to BoatBatlr")
 
@@ -109,22 +96,46 @@ while True:
 
 print("a patrol boat approaches")
 
-while True:
-    ammo_choise = input("Load HE or AP ").lower()
-    if ammo_choise == ("he") or ammo_choise == ("high explosive"):
-        print("You load HE\n")
-        break
-    elif ammo_choise == ("ap") or ammo_choise == ("armour piercing"):
-        print("You load AP rounds\n")
-        break
+while patrol["hp"] > 0:
+    kul_kod = chose_ammo().lower
+    if chose_ammo() == "he":
+        print (he_damage)
+        patrol["hp"] -= he_damage * patrol["armour"]
+        print(patrol["hp"])
+    elif chose_ammo() == "ap":
+        print(ap_damage)
+        patrol["hp"] -= ap_damage
+        print (patrol["hp"]-ap_damage)
     else:
-        print("pick an ammo type")
+        print("välj en ammo typ")
 
-while True:
-    aiming = input("aim front or backside of patrol boat ").lower()
-    if aiming == ("back") or aiming == ("backside"):
-        print("You aim your cannons towards the back of the boat and fire\n")
-    elif aiming == ("front") or aiming == ("frontside"):
-        print("You aim at the front of the boat and fire\n")
-    else:
-        print("pick somewhere to aim")
+print("You won now a corvette arives")
+
+while corvette["hp"] >= 0:
+    kul_kod = chose_ammo().lower()
+    if kul_kod == "he":
+        print(he_damage)
+        corvette["hp"] -= he_damage * corvette["armour"]
+        print(corvette["hp"])
+        Player["hp"] -= corvette["ap"]
+        print (Player["hp"])
+    elif kul_kod == "ap":
+        print(ap_damage)
+        corvette["hp"] -= ap_damage
+        print(corvette["hp"])
+        Player["hp"] -= corvette["ap"]
+        print (Player["hp"])
+
+print("You won again now a lightcriuser arrives")
+
+while lightcruiser["hp"] > 0:
+    kul_kod = chose_ammo().lower()
+    if kul_kod == "he":
+        print(he_damage)
+        lightcruiser["hp"] -= he_damage * lightcruiser["armour"]
+        print (lightcruiser["hp"])
+    elif kul_kod == "ap":
+        print(ap_damage)
+        lightcruiser["hp"] -= ap_damage
+        print(lightcruiser["hp"])
+
