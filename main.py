@@ -1,11 +1,9 @@
 import random
-
+import time
 # Startvärdena väljer du själv.
 
 # def ammo_choise(ammo_choise):
-#     input("ammo type ap or he")
-#     own_APdmg 
-#     own_HEdmg
+
 patrol = {
     "hp" : 2,
     "armour" : 2.1,
@@ -76,66 +74,176 @@ def damage_calculation(player, enemy) -> int:
 
     return ap_damage or he_damage
 
-ap_damage = damage_calculation(player, patrol or corvette or lightcruiser or heavycruiser or battleship or cuthulu)
-
-he_damage = damage_calculation(player, patrol or corvette or lightcruiser or heavycruiser or battleship or cuthulu)
+ap_damage = damage_calculation(Player, patrol or corvette or lightcruiser or heavycruiser or battleship or cuthulu)
+he_damage = damage_calculation(Player, patrol or corvette or lightcruiser or heavycruiser or battleship or cuthulu)
 
 
 print("\nWelcome to BoatBatlr")
+while Player["hp"] > 0:
+    while True:
+        ap_damage = damage_calculation(Player, patrol or corvette or lightcruiser or heavycruiser or battleship or cuthulu)
+        he_damage = damage_calculation(Player, patrol or corvette or lightcruiser or heavycruiser or battleship or cuthulu)
+        game_ready = input("Play Y/N ").lower()
+        if game_ready == "yes" or game_ready == "y":
+            print("Starting level 1\n")
+            break
+        elif game_ready == "no" or game_ready == "n":
+            print("You have no free will\n")
+            break
+        else:
+            print("try again") 
 
+    print("\na patrol boat approaches\n")
+
+    while patrol["hp"] > 0:
+        kul_kod = chose_ammo().lower()
+        ap_damage = damage_calculation(Player, patrol or corvette or lightcruiser or heavycruiser or battleship or cuthulu)
+        he_damage = damage_calculation(Player, patrol or corvette or lightcruiser or heavycruiser or battleship or cuthulu)
+        if chose_ammo() == "he":
+            print("\nyour damage")
+            print (he_damage)
+            patrol["hp"] -= he_damage * patrol["armour"]
+            print("enemy hp")
+            print(patrol["hp"])
+        elif chose_ammo() == "ap":
+            print("your damage")
+            print(ap_damage)
+            patrol["hp"] -= ap_damage
+            print("enemy hp")
+            print (patrol["hp"])
+        else:
+            print("välj en ammo typ")
+
+    print("\nYou won now a corvette arives\n")
+
+    while corvette["hp"] >= 0 and Player["hp"] >0:
+        ap_damage = damage_calculation(Player, patrol or corvette or lightcruiser or heavycruiser or battleship or cuthulu)
+        he_damage = damage_calculation(Player, patrol or corvette or lightcruiser or heavycruiser or battleship or cuthulu)
+        kul_kod = chose_ammo().lower()
+        if kul_kod == "he":
+            print("\nyour damage")
+            print(he_damage)
+            corvette["hp"] -= he_damage * corvette["armour"]
+            print("enemy hp")
+            print(corvette["hp"])
+            Player["hp"] -= corvette["ap"]
+            print("ditt liv")
+            print (Player["hp"])
+        elif kul_kod == "ap":
+            print("your damage")
+            print(ap_damage)
+            corvette["hp"] -= ap_damage
+            print("enemy hp")
+            print(corvette["hp"])
+            Player["hp"] -= corvette["ap"]
+            print("ditt liv")
+            print (Player["hp"])
+
+    print("\nYou won again now a lightcriuser arrives\n")
+
+    while lightcruiser["hp"] > 0 and Player["hp"] >0:
+        ap_damage = damage_calculation(Player, patrol or corvette or lightcruiser or heavycruiser or battleship or cuthulu)
+        he_damage = damage_calculation(Player, patrol or corvette or lightcruiser or heavycruiser or battleship or cuthulu)
+        kul_kod = chose_ammo().lower()
+        if kul_kod == "he":
+            print("\nyour damage")
+            print(he_damage)
+            lightcruiser["hp"] -= he_damage * lightcruiser["armour"]
+            print("enemy hp")
+            print (lightcruiser["hp"])
+            Player["hp"] -= lightcruiser["ap"]
+            print("ditt liv")
+            print (Player["hp"])
+        elif kul_kod == "ap":
+            print("your damage")
+            print(ap_damage)
+            lightcruiser["hp"] -= ap_damage
+            print("enemy hp")
+            print(lightcruiser["hp"])
+            Player["hp"] -= lightcruiser["ap"]
+            print("ditt liv")
+            print (Player["hp"])
+
+    print ("\nYou won now the heavycruiser has found you\n")
+
+    while heavycruiser["hp"] > 0 and Player["hp"] >0:
+        ap_damage = damage_calculation(Player, patrol or corvette or lightcruiser or heavycruiser or battleship or cuthulu)
+        he_damage = damage_calculation(Player, patrol or corvette or lightcruiser or heavycruiser or battleship or cuthulu)
+        kul_kod = chose_ammo().lower()
+        if kul_kod == "he":
+            print("\nyour damage")
+            print(he_damage)
+            heavycruiser["hp"] -= he_damage * heavycruiser["armour"]
+            print("enemy hp")
+            print(heavycruiser["hp"])
+            Player["hp"] -= heavycruiser["ap"]
+            print("ditt liv")
+            print (Player["hp"])
+        elif kul_kod == "ap":
+            print("your damage")
+            print(ap_damage)
+            heavycruiser["hp"] -= ap_damage
+            print("enemy hp")
+            print(heavycruiser["hp"])
+            Player["hp"] -= heavycruiser["ap"]
+            print("ditt liv")
+            print(Player["hp"])
+
+    print("\nYou won but the battleship found you it's over\n")
+
+    while battleship["hp"] > 0 and Player["hp"] >0:
+        ap_damage = damage_calculation(Player, patrol or corvette or lightcruiser or heavycruiser or battleship or cuthulu)
+        he_damage = damage_calculation(Player, patrol or corvette or lightcruiser or heavycruiser or battleship or cuthulu)
+        kul_kod = chose_ammo().lower()
+        if kul_kod == "he":
+            print("\nyour damage")
+            print(he_damage)
+            battleship["hp"] -= he_damage * battleship["armour"]
+            print("enemy hp")
+            print(battleship["hp"])
+            Player["hp"] -= battleship["ap"]
+            print("ditt liv")
+            print (Player["hp"])
+        elif kul_kod == "ap":
+            print("your damage")
+            print(ap_damage)
+            battleship["hp"] -= ap_damage
+            print("enemy hp")
+            print(battleship["hp"])
+            Player["hp"] -= battleship["ap"]
+            print("ditt liv")
+            print(Player["hp"])
+
+    print("\ncuthulu found you gg\n")
+
+    while cuthulu["hp"] > 0 and Player["hp"] >0: 
+        ap_damage = damage_calculation(Player, patrol or corvette or lightcruiser or heavycruiser or battleship or cuthulu)
+        he_damage = damage_calculation(Player, patrol or corvette or lightcruiser or heavycruiser or battleship or cuthulu)
+        kul_kod = chose_ammo().lower()
+        if kul_kod == "he":
+            print("\nyou damage")
+            print(he_damage)
+            cuthulu["hp"] -= he_damage * cuthulu["armour"]
+            print("enemy hp")
+            print(cuthulu["hp"])
+            Player["hp"] -= cuthulu["ap"]
+            print("ditt liv")
+            print (Player["hp"])
+        elif kul_kod == "ap":
+            print("your damage")
+            print(ap_damage)
+            cuthulu["hp"] -= ap_damage
+            print("enemy hp")
+            print(cuthulu["hp"])
+            Player["hp"] -= cuthulu["ap"]
+            print("ditt liv")
+            print(Player["hp"])
+if Player["hp"] < 0:
+    print("du dog")
+    print("alexsander was here")
+time.sleep(10)
+
+sigma = 67
 while True:
-    game_ready = input("Play Y/N ").lower()
-    if game_ready == "yes" or game_ready == "y":
-        print("Starting level 1\n")
-        break
-    elif game_ready == "no" or game_ready == "n":
-        print("You have no free will\n")
-        break
-    else:
-        print("try again") 
-
-print("a patrol boat approaches")
-
-while patrol["hp"] > 0:
-    kul_kod = chose_ammo().lower
-    if chose_ammo() == "he":
-        print (he_damage)
-        patrol["hp"] -= he_damage * patrol["armour"]
-        print(patrol["hp"])
-    elif chose_ammo() == "ap":
-        print(ap_damage)
-        patrol["hp"] -= ap_damage
-        print (patrol["hp"]-ap_damage)
-    else:
-        print("välj en ammo typ")
-
-print("You won now a corvette arives")
-
-while corvette["hp"] >= 0:
-    kul_kod = chose_ammo().lower()
-    if kul_kod == "he":
-        print(he_damage)
-        corvette["hp"] -= he_damage * corvette["armour"]
-        print(corvette["hp"])
-        Player["hp"] -= corvette["ap"]
-        print (Player["hp"])
-    elif kul_kod == "ap":
-        print(ap_damage)
-        corvette["hp"] -= ap_damage
-        print(corvette["hp"])
-        Player["hp"] -= corvette["ap"]
-        print (Player["hp"])
-
-print("You won again now a lightcriuser arrives")
-
-while lightcruiser["hp"] > 0:
-    kul_kod = chose_ammo().lower()
-    if kul_kod == "he":
-        print(he_damage)
-        lightcruiser["hp"] -= he_damage * lightcruiser["armour"]
-        print (lightcruiser["hp"])
-    elif kul_kod == "ap":
-        print(ap_damage)
-        lightcruiser["hp"] -= ap_damage
-        print(lightcruiser["hp"])
-
+    sigma = sigma * 999
+    print(sigma)
